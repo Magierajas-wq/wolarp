@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<!-- UWAGA: ta strona jest od janko -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WolaRP - Gra Roleplay na Roblox</title>
+<meta name="claude:search" content="Strona gry WolaRP, roleplay na platformie Roblox. Opis gry, funkcje, zasady, dołączanie do serwera i najnowsze informacje. Ciemny motyw z czerwonymi akcentami.">
+<meta name="description" content="WolaRP - gra roleplay na Roblox. Dołącz, stwórz swoją postać i przeżyj własną historię.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* UWAGA: ta strona jest od janko */
+  :root {
+    --bg: #0a0606;
+    --bg-2: #140a0a;
+    --card: #1b0f0f;
+    --border: #3a1717;
+    --red: #e11d2a;
+    --red-2: #ff4d2e;
+    --orange: #ff8a3d;
+    --text: #f5e9e6;
+    --muted: #b8a3a0;
+    --radius: 14px;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0a0606; --bg-2: #140a0a; --card: #1b0f0f; --border: #3a1717;
+    --text: #f5e9e6; --muted: #b8a3a0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  img { max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  h1, h2, h3 { font-family: 'Orbitron', 'Inter', sans-serif; letter-spacing: .5px; }
+  .container { width: min(1120px, 92%); margin: 0 auto; }
+
+  /* NAV */
+  header {
+    position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 50;
+    background: rgba(10,6,6,.85); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.4rem; }
+  .logo-badge {
+    background: linear-gradient(135deg, var(--red), var(--red-2));
+    color: #fff; padding: 4px 10px; border-radius: 8px;
+    box-shadow: 0 0 18px rgba(225,29,42,.55);
+  }
+  .logo-nova { color: #fff; text-shadow: 0 0 12px rgba(255,77,46,.6); }
+  .logo-rp { color: var(--red); }
+  nav ul { display: flex; gap: 26px; list-style: none; }
+  nav a { color: var(--muted); font-weight: 500; font-size: .95rem; transition: color .2s; }
+  nav a:hover { color: var(--text); }
+  .menu-btn { display: none; background: none; border: 1px solid var(--border); color: var(--text); padding: 6px 10px; border-radius: 8px; font-size: 1.1rem; cursor: pointer; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-block; padding: 14px 28px; border-radius: 999px;
+    font-weight: 600; font-size: 1rem; transition: transform .15s, box-shadow .2s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--red), var(--red-2));
+    color: #fff; box-shadow: 0 8px 28px rgba(225,29,42,.45);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(225,29,42,.6); }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); background: transparent; }
+  .btn-ghost:hover { border-color: var(--red); }
+  .btn-discord { background: #5865F2; color: #fff; box-shadow: 0 8px 28px rgba(88,101,242,.45); }
+  .btn-discord:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(88,101,242,.6); }
+  #tworcy .grid { grid-template-columns: 1fr; max-width: 760px; margin: 0 auto; gap: 14px; }
+  .team-row { display: flex; justify-content: space-between; gap: 16px; align-items: center; flex-wrap: wrap; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .team-row:last-child { border-bottom: none; }
+  #aktualnosci .grid { display: none; }
+  .team-row strong { font-size: 1.02rem; }
+  .team-row span { color: var(--muted); font-size: .92rem; }
+
+  /* HERO */
+  .hero {
+    position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 120px 0 80px; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(225,29,42,.35), transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(255,138,61,.18), transparent 50%),
+      var(--bg);
+  }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size: 48px 48px; mask-image: radial-gradient(ellipse at center, #000 30%, transparent 75%);
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-logo {
+    font-family: 'Orbitron', sans-serif; font-weight: 900;
+    font-size: clamp(3.5rem, 12vw, 7.5rem); line-height: 1; margin-bottom: 18px;
+    display: inline-flex; align-items: center; gap: 14px;
+  }
+  .hero-logo .logo-badge { font-size: .8em; padding: 6px 18px; }
+  .hero-logo .logo-nova { font-size: 1em; }
+  .tag {
+    display: inline-block; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px;
+    color: var(--orange); font-size: .85rem; font-weight: 600; margin-bottom: 22px; background: rgba(255,138,61,.08);
+  }
+  .hero p.lead { max-width: 620px; margin: 0 auto 34px; color: var(--muted); font-size: 1.12rem; }
+  .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .stats { display: flex; gap: 42px; justify-content: center; margin-top: 60px; flex-wrap: wrap; }
+  .stat strong { display: block; font-family: 'Orbitron', sans-serif; font-size: 1.9rem; color: var(--text); }
+  .stat span { color: var(--muted); font-size: .9rem; }
+
+  /* SECTIONS */
+  section { padding: 96px 0; }
+  .section-head { text-align: center; margin-bottom: 56px; }
+  .eyebrow { color: var(--red-2); font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: 2px; }
+  .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-top: 8px; }
+  .section-head p { color: var(--muted); max-width: 600px; margin: 14px auto 0; }
+  .alt { background: var(--bg-2); }
+
+  .grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 28px; transition: transform .2s, border-color .2s, box-shadow .2s;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--red); box-shadow: 0 16px 40px rgba(225,29,42,.15); }
+  .icon {
+    width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center;
+    font-size: 1.6rem; background: linear-gradient(135deg, rgba(225,29,42,.25), rgba(255,138,61,.15));
+    margin-bottom: 18px;
+  }
+  .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: .95rem; }
+
+  /* ABOUT */
+  .about { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+  .about p { color: var(--muted); margin-bottom: 16px; }
+  .about h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 8px 0 18px; }
+  .checklist { list-style: none; margin-top: 22px; }
+  .checklist li { padding: 8px 0 8px 32px; position: relative; color: var(--text); }
+  .checklist li::before {
+    content: "✓"; position: absolute; left: 0; top: 8px; width: 22px; height: 22px; border-radius: 50%;
+    background: var(--red); color: #fff; font-size: .8rem; display: grid; place-items: center; font-weight: 700;
+  }
+  .panel {
+    background: linear-gradient(160deg, var(--card), var(--bg-2)); border: 1px solid var(--border);
+    border-radius: 20px; padding: 36px; position: relative; overflow: hidden;
+  }
+  .panel::before {
+    content: ""; position: absolute; width: 260px; height: 260px; right: -90px; top: -90px;
+    background: radial-gradient(circle, rgba(225,29,42,.45), transparent 70%);
+  }
+  .panel h3 { font-size: 1.3rem; margin-bottom: 14px; position: relative; }
+  .panel p { color: var(--muted); position: relative; }
+  .panel .big { font-family: 'Orbitron', sans-serif; font-size: 3rem; font-weight: 900; color: var(--text); position: relative; margin: 18px 0 4px; }
+
+  /* RULES */
+  .rules { display: grid; gap: 14px; max-width: 820px; margin: 0 auto; }
+  .rule {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--red);
+    border-radius: 10px; padding: 18px 22px;
+  }
+  .rule strong { color: var(--text); }
+  .rule p { color: var(--muted); font-size: .95rem; margin-top: 4px; }
+
+  /* NEWS */
+  .news-card { display: flex; flex-direction: column; }
+  .news-date { color: var(--orange); font-size: .8rem; font-weight: 600; margin-bottom: 8px; }
+  .news-card h3 { margin-bottom: 10px; }
+  .news-card p { flex: 1; }
+  .news-card .link { color: var(--red-2); font-weight: 600; margin-top: 16px; font-size: .9rem; }
+
+  /* FAQ */
+  details {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 12px; max-width: 820px; margin-left: auto; margin-right: auto;
+  }
+  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--red); font-size: 1.4rem; line-height: 1; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); margin-top: 12px; }
+
+  /* CTA */
+  .cta {
+    text-align: center; padding: 90px 0;
+    background: radial-gradient(ellipse at center, rgba(225,29,42,.28), transparent 70%), var(--bg);
+  }
+  .cta h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 14px; }
+  .cta p { color: var(--muted); margin-bottom: 30px; }
+
+  /* FOOTER */
+  footer { border-top: 1px solid var(--border); padding: 40px 0; background: var(--bg-2); }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .foot p { color: var(--muted); font-size: .9rem; }
+  .foot nav ul { gap: 18px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 860px) {
+    .about { grid-template-columns: 1fr; gap: 36px; }
+    nav ul {
+      position: absolute; top: 68px; left: 0; right: 0; background: var(--bg-2); flex-direction: column;
+      gap: 0; padding: 10px 0; border-bottom: 1px solid var(--border); display: none;
+    }
+    nav ul.open { display: flex; }
+    nav li a { display: block; padding: 14px 4%; }
+    .menu-btn { display: block; }
+    .hero-actions .btn { width: 100%; max-width: 320px; }
+    .stats { gap: 28px; }
+  }
+  @media (max-width: 480px) {
+    section { padding: 72px 0; }
+    .panel { padding: 26px; }
+  }
+  .win-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+  .win-overlay.open { display: flex; }
+  .win { width: min(420px, 100%); background: var(--card); border: 1px solid var(--red); box-shadow: 0 0 40px rgba(225,29,42,.45); font-family: 'Inter', 'Segoe UI', Tahoma, Arial, sans-serif; color: var(--text); }
+  .win-bar { background: linear-gradient(135deg, var(--red), var(--red-2)); display: flex; justify-content: space-between; align-items: center; padding: 8px 8px 8px 14px; font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 13px; color: #fff; letter-spacing: .5px; }
+  .win-x { background: none; border: none; font-size: 14px; cursor: pointer; padding: 2px 8px; color: #fff; }
+  .win-x:hover { background: rgba(255,255,255,.2); }
+  .win-body { display: flex; gap: 18px; padding: 22px 20px; align-items: flex-start; }
+  .win-icon { width: 40px; height: 40px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 20px; flex: none; font-weight: 700; box-shadow: 0 0 18px rgba(225,29,42,.6); }
+  .win-msg { font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .win-sub { font-size: 13px; color: var(--muted); }
+  .win-foot { display: flex; justify-content: flex-end; padding: 12px 16px; background: var(--bg-2); border-top: 1px solid var(--border); }
+  .win-ok { min-width: 96px; padding: 8px 18px; background: linear-gradient(135deg, var(--red), var(--red-2)); border: none; border-radius: 999px; cursor: pointer; font-size: 13px; font-weight: 600; font-family: inherit; color: #fff; box-shadow: 0 6px 18px rgba(225,29,42,.4); }
+  .win-ok:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(225,29,42,.55); }
+  .win-ok:focus { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+
+  .gold { color: #ffd21f !important; text-shadow: 0 0 10px rgba(255,210,31,.45); }
+  .nav-discord { color: #5865F2 !important; font-weight: 600; }
+  @media (max-width: 600px) {
+    .hero { min-height: auto; padding: 110px 0 64px; }
+    .hero p.lead { font-size: 1rem; }
+    .stats { gap: 22px; margin-top: 40px; }
+    .stat strong { font-size: 1.4rem; }
+    .section-head { margin-bottom: 36px; }
+    section { padding: 64px 0; }
+    .team-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+    #tworcy .grid { gap: 12px; }
+    .card { padding: 22px; }
+    .foot { flex-direction: column; text-align: center; }
+    .foot nav ul { justify-content: center; flex-wrap: wrap; }
+    .win-body { padding: 18px; }
+    .win-foot { justify-content: center; }
+    .nav { height: 60px; }
+    header { padding-top: env(safe-area-inset-top, 0px); }
+    nav ul { top: 60px; }
+    .logo { font-size: 1.2rem; }
+  }
+
+  .style-btn { background: none; border: 1px solid var(--border); color: var(--text); padding: 6px 14px; border-radius: 999px; font-size: .8rem; font-weight: 600; cursor: pointer; white-space: nowrap; margin-left: auto; margin-right: 12px; font-family: inherit; }
+  .style-btn:hover { border-color: var(--red); }
+  body.glass {
+    background:
+      radial-gradient(circle at 15% 15%, rgba(225,29,42,.45), transparent 40%),
+      radial-gradient(circle at 85% 25%, rgba(255,138,61,.35), transparent 40%),
+      radial-gradient(circle at 50% 90%, rgba(150,20,70,.45), transparent 45%),
+      #0a0606;
+    background-attachment: fixed;
+  }
+  body.glass header { background: rgba(255,255,255,.08); backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%); border-bottom: 1px solid rgba(255,255,255,.18); box-shadow: 0 8px 32px rgba(0,0,0,.25); }
+  body.glass .alt { background: transparent; }
+  body.glass .card, body.glass .panel, body.glass .rule, body.glass details, body.glass .win {
+    background: rgba(255,255,255,.07);
+    backdrop-filter: blur(18px) saturate(160%); -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(255,255,255,.16);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 10px 40px rgba(0,0,0,.35);
+  }
+  body.glass .win { background: rgba(30,15,15,.7); }
+  body.glass .win-foot, body.glass .win-bar { background: rgba(255,255,255,.06); }
+  body.glass .btn-ghost, body.glass .style-btn { background: rgba(255,255,255,.08); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-color: rgba(255,255,255,.25); }
+  body.glass .btn-primary { box-shadow: 0 8px 28px rgba(225,29,42,.5), inset 0 1px 0 rgba(255,255,255,.35); }
+  body.glass footer { background: rgba(255,255,255,.04); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-top: 1px solid rgba(255,255,255,.12); }
+  body.glass .win-overlay { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+
+  /* MOBILE MENU: only the 3-line button; links open as a dropdown */
+  @media (max-width: 860px) {
+    #menu { display: none !important; }
+    #menu.open { display: flex !important; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: var(--bg-2); border-bottom: 1px solid var(--border); padding: 6px 0; gap: 0; }
+    #menu.open li a { display: block; padding: 14px 5%; }
+  }
+  @media (max-width: 600px) {
+    .style-btn { font-size: .72rem; padding: 5px 10px; margin-right: 8px; }
+    #menu.open { top: 60px; }
+    .corner-deco { font-size: 1.4rem; }
+    .corner-badge { font-size: .72rem; padding: 6px 12px; }
+  }
+  /* CORNER DECORATIONS + ROTATING STAFF BADGE */
+  .corner-deco { position: absolute; top: 96px; font-size: 1.8rem; z-index: 1; opacity: .9; animation: floaty 4s ease-in-out infinite; pointer-events: none; }
+  .corner-deco.l { left: 18px; }
+  .corner-deco.r { right: 18px; animation-delay: -2s; }
+  .corner-badge { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 1; padding: 8px 16px; border-radius: 999px; background: rgba(225,29,42,.15); border: 1px solid var(--border); font-size: .82rem; font-weight: 600; color: var(--text); white-space: nowrap; transition: opacity .35s; }
+  @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @media (prefers-reduced-motion: reduce) { .corner-deco { animation: none; } }
+
+  /* BIGGER FLOATING EMOJIS */
+  .corner-deco { font-size: 3rem; top: 104px; }
+  .corner-deco.l { left: 22px; }
+  .corner-deco.r { right: 22px; }
+  @media (max-width: 600px) { .corner-deco { font-size: 2.2rem; top: 84px; } .corner-deco.l { left: 12px; } .corner-deco.r { right: 12px; } }
+  /* DESKTOP: MENU LINKS CENTERED IN THE TOP BAR */
+  .nav { position: relative; }
+  .nav-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  @media (min-width: 861px) {
+    .nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
+    .nav > .logo { justify-self: start; }
+    .nav > nav { position: static; transform: none; justify-self: center; min-width: 0; }
+    .nav > .nav-actions { justify-self: end; }
+    .nav > nav ul { gap: 22px; flex-wrap: nowrap; }
+  }
+
+  /* macOS-STYLE CLICK FEEDBACK: soft press bounce + ripple */
+  .btn, .style-btn, .win-ok, .menu-btn, .win-x { position: relative; overflow: hidden; }
+  .pop { animation: macPop .45s cubic-bezier(.34, 1.56, .64, 1); }
+  @keyframes macPop { 0% { transform: scale(1); } 35% { transform: scale(.94); } 100% { transform: scale(1); } }
+  .ripple { position: absolute; border-radius: 50%; background: rgba(255,255,255,.4); transform: scale(0); opacity: .9; animation: macRipple .6s ease-out forwards; pointer-events: none; }
+  @keyframes macRipple { to { transform: scale(1); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pop { animation: none; } .ripple { display: none; } }
+
+  .cta-actions { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .cta-actions .btn { margin: 0; }
+  @media (max-width: 480px) { .cta-actions .btn { width: 100%; max-width: 300px; text-align: center; } }
+
+  /* MONITOR / TERMINAL */
+  .computer-sec { padding-top: 40px; }
+  .monitor { width: min(560px, 100%); margin: 0 auto; }
+  .screen { position: relative; background: #050505; border: 10px solid #2a2a2a; border-radius: 16px 16px 8px 8px; padding: 22px 24px; min-height: 220px; box-shadow: 0 0 46px rgba(225,29,42,.28), inset 0 0 30px rgba(120,255,160,.05); overflow: hidden; }
+  .screen::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, rgba(255,255,255,.035) 0 1px, transparent 1px 3px); pointer-events: none; }
+  .term { font-family: ui-monospace, Menlo, Consolas, monospace; color: #7CFC9A; font-size: .95rem; white-space: pre-wrap; margin: 0; min-height: 150px; line-height: 1.7; }
+  .cursor { font-family: ui-monospace, Menlo, Consolas, monospace; color: #7CFC9A; animation: blink 1s steps(2) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .stand { width: 90px; height: 36px; margin: 0 auto; background: linear-gradient(#2e2e2e, #1a1a1a); }
+  .base { width: 220px; height: 12px; margin: 0 auto; background: #2a2a2a; border-radius: 0 0 14px 14px; }
+
+  /* SCROLL REVEAL (better animations) */
+  .reveal { opacity: 0; transform: translateY(30px) scale(.985); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .cursor { animation: none; } }
+
+  /* CLASSIC THEME POLISH */
+  body:not(.glass) header { box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+  body:not(.glass) .card { background: linear-gradient(160deg, var(--card), var(--bg-2)); }
+  body:not(.glass) .btn-primary { background-size: 200% 100%; transition: transform .15s, box-shadow .2s, background-position .5s; }
+  body:not(.glass) .btn-primary:hover { background-position: 100% 0; }
+  .eyebrow { display: inline-block; }
+
+  .live { display: none; margin-top: 6px; color: #7CFC9A; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92rem; line-height: 1.8; transition: opacity .4s; }
+  .live.show { display: block; }
+  .staff-line { color: #ffd21f; transition: opacity .35s; }
+
+  /* nav labels never wrap, e.g. "O grze" stays on one line */
+  nav a, #menu a { white-space: nowrap; }
+  .nav > nav ul { flex-wrap: nowrap; }
+
+  /* BUGSQUAD PANEL */
+  .bug-panel { background: linear-gradient(160deg, var(--card), var(--bg-2)); border: 1px solid var(--border); border-radius: 20px; padding: 34px; max-width: 960px; margin: 0 auto; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+  .bug-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .bug-title { font-size: 2rem; margin: 0; }
+  .bug-title .w { color: var(--text); }
+  .bug-title .s { background: linear-gradient(90deg, var(--red), var(--orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(51,224,122,.1); border: 1px solid rgba(51,224,122,.35); color: #4ee88a; font-weight: 600; font-size: .85rem; }
+  .pill i { width: 10px; height: 10px; border-radius: 50%; background: #33e07a; box-shadow: 0 0 10px #33e07a; display: inline-block; }
+  .bug-lead { color: var(--muted); margin: 18px 0 22px; }
+  .bug-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .bug-card { background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .bug-card h3 { font-size: .98rem; margin-bottom: 8px; letter-spacing: 0; }
+  .bug-card p { color: var(--muted); font-size: .92rem; }
+  .age { display: block; margin-top: 10px; color: var(--orange); font-weight: 600; font-size: .9rem; }
+  .bug-btn { margin-top: 26px; }
+  @media (max-width: 600px) { .bug-panel { padding: 22px; } .bug-title { font-size: 1.6rem; } }
+
+  /* MAC-STYLE TERMINAL WINDOW */
+  .term-window { width: min(640px, 100%); margin: 0 auto; background: #0b0b0d; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 30px 60px rgba(0,0,0,.5), 0 0 40px rgba(225,29,42,.18); overflow: hidden; }
+  .term-bar { display: flex; align-items: center; gap: 8px; padding: 11px 14px; background: #17171a; border-bottom: 1px solid rgba(255,255,255,.06); position: relative; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .dot.r { background: #ff5f57; } .dot.y { background: #febc2e; } .dot.g { background: #28c840; }
+  .term-title { position: absolute; left: 0; right: 0; text-align: center; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .78rem; color: #8a8a90; pointer-events: none; }
+  .term-body { padding: 22px 24px 26px; min-height: 220px; }
+  .term { color: #ff8a3d; font-weight: 600; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .95rem; white-space: pre-wrap; margin: 0; min-height: 120px; line-height: 1.7; }
+  .cursor { color: #ff8a3d; font-family: ui-monospace, Menlo, Consolas, monospace; animation: blink 1s steps(2) infinite; }
+  .live { display: none; }
+  .live.show { display: block; }
+  .tbox-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+  .tbox { background: #141416; border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 14px 16px; }
+  .tbox.wide { margin-top: 12px; }
+  .tlabel { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .7rem; color: #8a8a90; text-transform: uppercase; letter-spacing: .5px; }
+  .tval { font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; margin-top: 6px; color: #f5e9e6; font-size: .95rem; }
+  .tval.green { color: #33e07a; }
+  .tval.red { color: #ff4d4d; }
+  @media (max-width: 480px) { .tbox-row { grid-template-columns: 1fr; } .term-body { padding: 18px; } }
+
+  /* MATRIX STYLE STAFF LINE */
+  #staff { color: #00ff41 !important; text-shadow: 0 0 8px rgba(0,255,65,.7); letter-spacing: .5px; min-height: 1.4em; }
+  .tbox.wide { background: radial-gradient(ellipse at 50% 0%, rgba(0,255,65,.14), transparent 70%), #07100a; border-color: rgba(0,255,65,.28); }
+  .tbox.wide .tlabel { color: #00ff41; opacity: .85; }
+
+  /* START STEPS */
+  .step-num { width: 46px; height: 46px; border-radius: 50%; background: linear-gradient(135deg, var(--red), var(--orange)); display: grid; place-items: center; font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 1.1rem; color: #fff; margin-bottom: 16px; box-shadow: 0 8px 22px rgba(225,29,42,.4); }
+  /* SOUND TOGGLE */
+  #soundBtn { margin-left: auto; margin-right: 6px; min-width: 44px; }
+  #styleBtn { margin-left: 0; }
+
+  .btn-group { background: linear-gradient(135deg, #00a2ff, #0077d9); color: #fff; box-shadow: 0 8px 28px rgba(0,162,255,.45); }
+  .btn-group:hover { transform: translateY(-2px); box-shadow: 0 12px 34px rgba(0,162,255,.6); }
+
+
+  /* SNOW */
+  #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+  /* WARNING BANNER */
+  .warn-banner { display: inline-block; padding: 8px 16px; border-radius: 12px; background: rgba(255,190,60,.12); border: 1px solid rgba(255,190,60,.5); color: #ffd27a; font-weight: 700; font-size: .9rem; margin-bottom: 16px; }
+  /* (music player removed) */
+  /* SNOWBALLS GROW ON SNOW */
+
+  /* keep the top bar from overlapping on mid-size desktops */
+  @media (min-width: 861px) and (max-width: 1400px) {
+    .nav > nav ul { gap: 14px; }
+    .nav > nav a { font-size: .88rem; }
+  }
+
+  /* SNOW AS THE BACKGROUND: content sits above the snow, sections become transparent */
+  main > *, footer { position: relative; z-index: 1; }
+  section.alt, footer { background: transparent; }
+  .hero { background:
+      radial-gradient(ellipse at 50% 0%, rgba(225,29,42,.35), transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(255,138,61,.18), transparent 50%); }
+
+  /* ROLE BADGES */
+  .team-row span { display: inline-block; padding: 4px 11px; border-radius: 999px; background: rgba(225,29,42,.12); border: 1px solid rgba(225,29,42,.35); color: var(--text); font-size: .78rem; font-weight: 600; line-height: 1.4; margin: 3px 4px 3px 0; }
+  .team-row strong { display: inline-flex; align-items: center; gap: 8px; }
+  .team-row strong::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 8px var(--orange); display: inline-block; }
+  .team-row:nth-of-type(odd) strong::before { background: var(--red); box-shadow: 0 0 8px var(--red); }
+
+  /* WHITE THEME */
+  body.light { --bg: #fff7f5 !important; --bg-2: #ffeae5 !important; --card: #ffffff !important; --border: #f1c4bd !important; --text: #2a0c0c !important; --muted: #6b4a47 !important; }
+  body.light header { background: rgba(255,255,255,.88); border-bottom-color: var(--border); box-shadow: 0 6px 24px rgba(120,40,40,.08); }
+  body.light .logo-nova { color: #2a0c0c; text-shadow: none; }
+  body.light .hero-logo .logo-nova { color: #2a0c0c; text-shadow: none; }
+  body.light .card, body.light .panel, body.light .tbox, body.light details, body.light .rule, body.light .bug-panel {
+    background: #ffffff; box-shadow: 0 12px 34px rgba(120,40,40,.08); }
+  body.light.glass .card, body.light.glass .panel, body.light.glass .rule, body.light.glass details, body.light.glass .win {
+    background: rgba(255,255,255,.6); }
+  body.light .hero { background:
+      radial-gradient(ellipse at 50% 0%, rgba(225,29,42,.18), transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(255,138,61,.12), transparent 50%); }
+  body.light .hero::after { opacity: .5; }
+  body.light .btn-ghost, body.light .style-btn { background: #ffffff; color: var(--text); }
+  body.light .win { background: #ffffff; }
+  body.light .win-bar, body.light .win-foot { background: var(--bg-2); }
+  body.light .tag { background: rgba(255,138,61,.12); }
+  body.light .warn-banner { background: rgba(255,190,60,.18); color: #8a4b00; }
+  body.light .term-window { background: #1b1b1f; }
+
+
+  /* 4. VISUAL POLISH */
+  :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 8px; }
+  .section-head h2 { letter-spacing: .3px; }
+  .card:hover .icon { transform: scale(1.06); }
+  .icon { transition: transform .25s ease; }
+  /* 1. MOBILE POLISH */
+  @media (max-width: 600px) {
+    .hero { padding: 96px 0 56px; }
+    .hero-logo { font-size: 3.2rem; }
+    .hero-actions { gap: 10px; }
+    .btn { padding: 13px 22px; font-size: .95rem; }
+    .section-head { margin-bottom: 28px; }
+    .section-head h2 { font-size: 1.6rem; }
+    .card { padding: 20px; }
+    .bug-panel { padding: 20px; }
+    .stats { gap: 18px; }
+    .stat strong { font-size: 1.3rem; }
+    .style-btn { padding: 5px 9px; }
+    .checklist li { padding-left: 30px; }
+  }
+
+  .bug-win { width: min(640px, 100%); max-height: 86vh; overflow-y: auto; }
+  .bug-win .bug-panel { border: none; border-radius: 0; box-shadow: none; }
+
+  .bug-win.term-win { background: #0b0b0d; border: 1px solid rgba(255,255,255,.1); box-shadow: 0 30px 60px rgba(0,0,0,.5), 0 0 40px rgba(225,29,42,.18); }
+  .bug-win.term-win .term-bar { position: relative; }
+  .bug-win.term-win .term-x { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: #8a8a90; }
+  .bug-win.term-win .term-x:hover { background: rgba(255,255,255,.1); color: #fff; }
+  .bug-win.term-win .bug-panel { background: #121214; color: #e8e8ea; }
+  .bug-win.term-win .bug-title .w { color: #e8e8ea; }
+  .bug-win.term-win .bug-lead { color: #a9a9ad; }
+  .bug-win.term-win .bug-card { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); }
+  .bug-win.term-win .bug-card p { color: #a9a9ad; }
+  .bug-win.term-win .bug-card h3 { color: #e8e8ea; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .bug-note { font-family: ui-monospace, Menlo, Consolas, monospace; color: #7CFC9A; margin: 18px 0 0; font-size: .92rem; }
+
+
+  .bug-win { position: relative; background: transparent; box-shadow: none; }
+  .panel-x { position: absolute; top: 14px; right: 14px; z-index: 2; width: 30px; height: 30px; border-radius: 50%; border: none; background: rgba(255,255,255,.08); color: var(--text); font-size: .85rem; cursor: pointer; }
+  .panel-x:hover { background: rgba(255,255,255,.16); }
+  .pill.pending { background: rgba(255,190,60,.12); border-color: rgba(255,190,60,.5); color: #ffd27a; }
+  .pill.pending i { background: #ffbe3c; box-shadow: 0 0 10px #ffbe3c; }
+</style>
+</head>
+<body>
+
+<!-- UWAGA: ta strona jest od janko -->
+
+<header>
+  <div class="container nav">
+    <a href="#top" class="logo" aria-label="WolaRP - strona główna">
+      <span class="logo-badge">RP</span><span class="logo-nova">WOLA</span>
+    </a>
+    <nav aria-label="Główna nawigacja">
+      <ul id="menu">
+        <li><a href="#o-grze">O grze</a></li>
+        <li><a href="#start">Start</a></li>
+        <li><a href="#tworcy">Twórcy</a></li>
+        <li><a href="#funkcje">Funkcje</a></li>
+        <li><a href="#zasady">Zasady</a></li>
+        <li><a href="#bugsquad">BugSquad</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="https://discord.gg/xDynsZE4qx" class="nav-discord" target="_blank" rel="noopener">Discord</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button type="button" class="style-btn" id="soundBtn" aria-pressed="false" aria-label="Dźwięk kliknięć">🔇</button>
+      <button type="button" class="style-btn" id="themeBtn" aria-pressed="false">☀️ Biały</button>
+      <button type="button" class="style-btn" id="styleBtn" aria-pressed="false">✨ Liquid Glass</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Otwórz menu" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- UWAGA: ta strona jest od janko -->
+
+<main id="top">
+
+  <!-- HERO -->
+  <!-- UWAGA: ta strona jest od janko -->
+  <div class="hero">
+    <span class="corner-deco l" aria-hidden="true">🔨</span>
+    <span class="corner-deco r" aria-hidden="true">🧪</span>
+    <span class="corner-badge" id="cornerBadge">🛡️ Moderator · Araban</span>
+    <div class="container hero-content">
+      <div class="warn-banner">⚠️ Projekt startuje od nowa pod nazwą WolaRP — strona jest we wczesnej fazie.</div>
+      <span class="tag">🔥 Roleplay na Roblox</span>
+      <div class="hero-logo">
+        <span class="logo-nova">WOLA</span><span class="logo-badge">RP</span>
+      </div>
+      <p class="lead">Wejdź do świata pełnego historii, ludzi i wyborów. Stwórz swoją postać, wybierz zawód i zbuduj własną opowieść razem z innymi graczami.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" onclick="openWinErr()">Zagraj na Roblox</button>
+        <a href="https://discord.gg/xDynsZE4qx" class="btn btn-discord" target="_blank" rel="noopener">Dołącz na Discord</a>
+        <a href="https://www.roblox.com/share/g/983036220" class="btn btn-group" target="_blank" rel="noopener">Dołącz do grupy na Roblox</a>
+        <a href="#o-grze" class="btn btn-ghost">Dowiedz się więcej</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>24/7</strong><span>Otwarty serwer</span></div>
+        <div class="stat"><strong>10+</strong><span>Prac i frakcji</span></div>
+        <div class="stat"><strong>100%</strong><span>Immersji</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- O GRZE -->
+  <!-- UWAGA: ta strona jest od janko -->
+  <section id="o-grze">
+    <div class="container about">
+      <div>
+        <span class="eyebrow">O grze</span>
+        <h2>Twoja postać. Twoja historia.</h2>
+        <p>WolaRP to gra roleplay, w której liczy się fabuła i interakcje z innymi graczami. Nie ma tu przypadkowych celów. Każda decyzja ma znaczenie, a Twoja postać rozwija się wraz z tym, co przeżywa.</p>
+        <p>Niezależnie od tego, czy chcesz być uczciwym policjantem, sprytnym przedsiębiorcą, czy kimś zupełnie innym, świat WolaRP jest dla Ciebie.</p>
+        <ul class="checklist">
+          <li>Przyjazna społeczność nastawiona na jakość roleplay</li>
+          <li>Regularne wydarzenia i sesje z administracją</li>
+          <li>Jasne zasady i szybka pomoc moderacji</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Gotowy na start?</h3>
+        <p>Dołącz do serwera i zacznij swoją przygodę już dziś.</p>
+        <div class="big">WOLA</div>
+        <p>Zagraj teraz w Roblox i poznaj miasto.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- JAK ZACZĄĆ -->
+  <!-- UWAGA: ta strona jest od janko -->
+  <section id="start" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Start</span>
+        <h2>Jak zacząć grać?</h2>
+        <p>Trzy proste kroki i jesteś w mieście.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="step-num">1</div><h3>Dołącz z grupy</h3></div>
+        <div class="card"><div class="step-num">2</div><h3>Wejdź do WolaRP</h3><p>Kliknij przycisk „Zagraj na Roblox” na tej stronie i dołącz do gry.</p></div>
+        <div class="card"><div class="step-num">3</div><h3>Stwórz postać</h3><p>Wybierz wygląd i zawód, przeczytaj zasady i ruszaj w miasto.</p></div>
+      </div>
+    </div>
+      <p class="age" style="text-align: center; margin-top: 28px;">⚠️ Tymczasowo: gra jest dla osób w wieku 16+</p>
+  </section>
+
+  <!-- TWÓRCY -->
+  <!-- UWAGA: ta strona jest od janko -->
+  <section id="tworcy">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Twórcy</span>
+        <h2>Ekipa WolaRP</h2>
+        <p>Projekt startuje od nowa — ekipa jeszcze się tworzy.</p>
+        <p style="margin-top: 8px;">Chcesz dołączyć? Napisz na PV do <strong>@janko</strong>.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="icon">👑</div><h3>Właściciele</h3><div class="team-row"><strong>janko</strong><span>Właściciel</span></div></div>
+        <div class="card"><div class="icon">🧑‍🤝‍🧑</div><h3>Reszta ekipy</h3><p>Miejsca wolne — na razie nikogo tu nie ma.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KOMPUTER -->
+  <!-- UWAGA: ta strona jest od janko -->
+  <section id="komputer" class="computer-sec">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Terminal</span>
+        <h2>Kto to zrobił?</h2>
+      </div>
+      <div class="term-window">
+          <div class="term-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="term-title">wolarp-system@terminal:~$</span></div>
+          <div class="term-body">
+            <pre class="term" id="term"></pre><span class="cursor">▌</span>
+            <div class="live" id="live">
+              <div class="tbox-row">
+                <div class="tbox"><div class="tlabel">Status serwera</div><div class="tval green">● <span id="srvStatus">ONLINE 🟢</span></div></div>
+                <div class="tbox"><div class="tlabel">Czas od startu (22.12.2026 21:00)</div><div class="tval" id="uptime">--</div></div>
+              </div>
+              <div class="tbox wide"><div class="tlabel">Aktywna ekipa</div><div class="tval red" id="staff">--</div></div>
+              <div class="tbox-row">
+                <div class="tbox"><div class="tlabel">Publikacja</div><div class="tval">22.12.2026 19:00</div></div>
+                <div class="tbox"><div class="tlabel">Ostatnia akt.</div><div class="tval">23.12.2026 20:10</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+    </div>
+  </section>
+
+  <!-- FUNKCJE -->
+  <!-- UWAGA: ta strona jest od janko -->
+  <section id="funkcje" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Funkcje</span>
+        <h2>Wszystko, czego potrzebujesz</h2>
+        <p>Od codziennego życia po wielkie wydarzenia fabularne.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="icon">🧑</div><h3>Własna postać</h3><p>Stwórz wygląd i historię postaci, która będzie Twoją tożsamością w mieście.</p></div>
+        <div class="card"><div class="icon">💼</div><h3>Prace i zawody</h3><p>Pracuj jako lekarz, mechanik, taksówkarz, policjant i wielu innych.</p></div>
+        <div class="card"><div class="icon">🏙️</div><h3>Żywe miasto</h3><p>Dzielnice, lokale, sklepy i miejsca spotkań tworzone przez graczy.</p></div>
+        <div class="card"><div class="icon">🎭</div><h3>Wydarzenia</h3><p>Regularne eventy fabularne, sesje z administracją i niespodzianki dla społeczności.</p></div>
+        <div class="card"><div class="icon">🛡️</div><h3>Moderacja</h3><p>Zespół, który czuwa nad fair play i pomaga w sytuacjach spornych.</p></div>
+        <div class="card"><div class="icon">💬</div><h3>Społeczność</h3><p>Serwer Discord, na którym możesz szukać znajomych, pytać i dzielić się historiami.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ZASADY -->
+  <!-- UWAGA: ta strona jest od janko -->
+  <section id="zasady">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Zasady</span>
+        <h2>Podstawowe zasady gry</h2>
+        <p>Dbamy o dobrą zabawę dla wszystkich. Przed dołączeniem zapoznaj się z regulaminem.</p>
+      </div>
+      <div class="rules">
+        <div class="rule"><strong>1. Szanuj innych graczy</strong><p>Brak obraźliwego języka, dyskryminacji i prześladowania.</p></div>
+        <div class="rule"><strong>2. Graj w roli</strong><p>Zachowuj się zgodnie z charakterem swojej postaci. Każda akcja ma konsekwencje.</p></div>
+        <div class="rule"><strong>3. Fair play</strong><p>Bez cheatów, exploitów i wykorzystywania błędów gry.</p></div>
+        <div class="rule"><strong>4. Słuchaj administracji</strong><p>Decyzje moderatorów są ostateczne. Sporne sprawy zgłaszaj przez ticket.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AKTUALNOŚCI -->
+  <!-- UWAGA: ta strona jest od janko -->
+  <section id="aktualnosci" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Aktualności</span>
+        <h2>Co nowego w WolaRP</h2>
+        <p>Na razie nie ma nowości. Zajrzyj na Discord, żeby być na bieżąco! 👀</p>
+      </div>
+      <div class="grid">
+        <article class="card news-card">
+          <div class="news-date">Grudzień 2026</div>
+          <h3>Nowa dzielnica w mieście</h3>
+          <p>Dodaliśmy nową lokację z nowymi lokalami i miejscami do spotkań dla graczy.</p>
+          <a href="#" class="link">Czytaj więcej →</a>
+        </article>
+        <article class="card news-card">
+          <div class="news-date">Listopad 2026</div>
+          <h3>Event fabularny</h3>
+          <p>Wspólne wydarzenie z nową historią, w którym wybory graczy wpływają na przebieg akcji.</p>
+          <a href="#" class="link">Czytaj więcej →</a>
+        </article>
+        <article class="card news-card">
+          <div class="news-date">Wkrótce</div>
+          <h3>Nowe prace i frakcje</h3>
+          <p>Zapowiedź rozszerzenia systemu zawodów i rekrutacji do nowych frakcji.</p>
+          <a href="#" class="link">Czytaj więcej →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <!-- UWAGA: ta strona jest od janko -->
+  <section id="bugsquad" class="alt">
+    <div class="container">
+      <div class="bug-panel">
+        <div class="bug-head">
+          <h2 class="bug-title"><span class="w">Bug</span><span class="s">Squad</span></h2>
+          <span class="pill">miejsca wolne <i></i></span>
+        </div>
+        <p class="bug-lead">Chcesz mieć realny wpływ na jakość naszych aktualizacji? Dołącz do grupy testerów odpowiedzialnych za wykrywanie i zgłaszanie błędów w grze.</p>
+        <div class="bug-cards">
+          <div class="bug-card"><h3>🔍 Czym się zajmują?</h3><p>Testowaniem nowych aktualizacji i funkcji, wyszukiwaniem błędów i przygotowywaniem zgłoszeń.</p></div>
+          <div class="bug-card"><h3>🎖️ Co oferują?</h3><p>Rolę @🐞・BUG SQUAD, dedykowany kanał zgłoszeń i bezpośredni kontakt z zespołem.</p></div>
+          <div class="bug-card"><h3>✅ Kogo szukają?</h3><p>Aktywnych, spostrzegawczych osób, które zauważą nawet drobne błędy. Nie musisz być profesjonalnym testerem.</p><span class="age">Wymagany wiek: 16+</span></div>
+        </div>
+        <p class="bug-note">📅 Najbliższa aktualizacja może pojawić się 27.12.</p>
+        <a href="https://discord.gg/xDynsZE4qx" class="btn btn-primary bug-btn" target="_blank" rel="noopener">Złóż podanie na Discordzie</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- UWAGA: ta strona jest od janko -->
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Najczęściej zadawane pytania</h2>
+      </div>
+      <details>
+        <summary>Czy gra jest darmowa?</summary>
+        <p>Tak, WolaRP jest dostępna za darmo na platformie Roblox. Niektóre dodatki kosmetyczne mogą być płatne.</p>
+      </details>
+      <details>
+        <summary>Czy muszę mieć doświadczenie w roleplay?</summary>
+        <p>Nie. Nowi gracze są mile widziani. Przed startem warto przeczytać zasady i poznać podstawy.</p>
+      </details>
+      <details>
+        <summary>Jak zgłosić problem lub gracza?</summary>
+        <p>Otwórz ticket na naszym serwerze Discord lub skontaktuj się z dostępnym moderatorem w grze.</p>
+      </details>
+      <details>
+        <summary>Na jakim urządzeniu mogę grać?</summary>
+        <p>Gra działa na komputerach, tabletach i telefonach, o ile masz zainstalowaną aplikację Roblox.</p>
+      </details>
+      <details>
+        <summary>Czy mogę zostać testerem?</summary>
+        <p>Ranga Tester jest obecnie zajęta, ale <strong>miejsca w BugSquad są wolne</strong>. Dołącz na Discord i zgłoś chęć w kanale zgłoszeń.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- TEREN ADMINA -->
+  <!-- UWAGA: ta strona jest od janko -->
+  <section id="admin" class="alt">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Teren admina</span>
+        <h2>Informacja dotycząca praw autorskich</h2>
+        <p>Ważna informacja od zespołu WolaRP.</p>
+      </div>
+      <div class="panel" style="max-width: 820px; margin: 0 auto;">
+        <h3>⚠️ Prawa autorskie</h3>
+        <p>Chcielibyśmy przypomnieć, że nasz projekt, w tym jego mapa, systemy, interfejs UI oraz pozostałe autorskie elementy, są tworzone przez nasz zespół i stanowią naszą własną pracę.</p>
+        <p style="margin-top: 18px; color: var(--text); font-weight: 600;">🚫 Zabrania się wykorzystywania naszych materiałów bez wcześniejszej zgody:</p>
+        <div class="rules" style="margin: 14px 0 0; max-width: none;">
+          <div class="rule"><strong>Kopiowanie</strong><p>kopiowania elementów projektu</p></div>
+          <div class="rule"><strong>Przejmowanie</strong><p>przejmowania naszych systemów i rozwiązań</p></div>
+          <div class="rule"><strong>Ponowne publikowanie</strong><p>ponownego publikowania naszej mapy, UI oraz innych modeli</p></div>
+          <div class="rule"><strong>Przenoszenie 1:1</strong><p>przenoszenia naszych elementów 1:1 do innych gier</p></div>
+        </div>
+        <p style="margin-top: 22px;">💡 Inspiracja jest jak najbardziej mile widziana! Nie mamy nic przeciwko tworzeniu projektów inspirowanych naszym pomysłem, jednak oczekujemy samodzielnego wykonania i poszanowania naszej pracy.</p>
+        <p style="margin-top: 14px;">🤝 Wkładamy dużo czasu i zaangażowania w rozwój projektu, dlatego prosimy o respektowanie praw do naszych autorskich materiałów.</p>
+        <p style="margin-top: 14px; color: var(--text);">❤️ Dziękujemy za zrozumienie i szacunek!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div class="container">
+      <h2>Gotowy na swoją historię?</h2>
+      <p>Dołącz do WolaRP i poznaj ludzi, którzy tworzą to miasto.</p>
+      <div class="cta-actions">
+        <button type="button" class="btn btn-primary" onclick="document.getElementById('gameNotice').style.display='block'">Dołącz do gry</button>
+        <a href="https://discord.gg/xDynsZE4qx" class="btn btn-discord" target="_blank" rel="noopener">Dołącz na Discord</a>
+      </div>
+      <p id="gameNotice" role="status" style="display: none; margin: 22px auto 0; max-width: 520px; color: var(--orange); font-weight: 600;">🚧 Gra jest jeszcze w budowie. Zajrzyj na Discord, żeby być na bieżąco!</p>
+      <div class="cta-actions" style="margin-top: 26px;">
+        <button type="button" class="btn btn-ghost" onclick="var b=document.getElementById('changeBox');b.style.display=b.style.display==='block'?'none':'block';">Co dodano do tej strony</button>
+      </div>
+      <div id="changeBox" class="panel" style="display: none; max-width: 560px; margin: 22px auto 0; text-align: left;">
+        <h3 style="font-size: 1.05rem; margin-bottom: 10px;">Zostało dodane:</h3>
+        <ul class="checklist">
+          <li>Sekcja „Twórcy” z ekipą serwera i ich rolami</li>
+          <li>Przyciski Discord i link do serwera w menu</li>
+          <li>Tryb Liquid Glass z przełącznikiem na górnym pasku</li>
+          <li>Wersja mobilna z menu w trzech kreskach</li>
+          <li>Animacje kliknięć w stylu macOS</li>
+          <li>Pływające emotki w rogu i rotująca nazwa ekipy</li>
+          <li>Śnieg, który zbiera się na okienkach i tworzy kulki oraz bałwany</li>
+          <li>Ostrzeżenie, że strona nie jest jeszcze zatwierdzona przez właściciela</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- UWAGA: ta strona jest od janko -->
+
+<footer>
+  <div class="container foot">
+    <a href="#top" class="logo">
+      <span class="logo-badge">RP</span><span class="logo-nova">WOLA</span>
+    </a>
+    <nav aria-label="Stopka">
+      <ul style="display:flex; list-style:none; gap:18px;">
+        <li><a href="#o-grze">O grze</a></li>
+        <li><a href="#zasady">Zasady</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <p>Stronę zrobił @janko · 22.12.2026, godz. 21:00</p>
+    <p>© 2026 WolaRP. Ta strona nie jest powiązana z Roblox Corporation.</p>
+  </div>
+</footer>
+
+<script>
+// UWAGA: ta strona jest od janko
+  (function () {
+    var btn = document.getElementById('menuBtn');
+    var menu = document.getElementById('menu');
+    btn.addEventListener('click', function () {
+      var open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? '✕' : '☰';
+    });
+    menu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        menu.classList.remove('open');
+        btn.textContent = '☰';
+        btn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  })();
+</script>
+<div class="win-overlay" id="winErr" role="dialog" aria-modal="true" aria-labelledby="winErrTitle" onclick="if(event.target===this)closeWinErr()">
+  <div class="win">
+    <div class="win-bar"><span id="winErrTitle">Roblox</span><button type="button" class="win-x" onclick="closeWinErr()" aria-label="Zamknij">✕</button></div>
+    <div class="win-body">
+      <div class="win-icon">✖</div>
+      <div><p class="win-msg">Gra jest jeszcze w budowie.</p><p class="win-sub">WolaRP nie może się teraz uruchomić. Spróbuj ponownie później lub zajrzyj na Discord.</p></div>
+    </div>
+    <div class="win-foot"><button type="button" class="win-ok" onclick="closeWinErr()">OK</button></div>
+  </div>
+</div>
+<script>
+// UWAGA: ta strona jest od janko
+  function openWinErr() { document.getElementById('winErr').classList.add('open'); }
+  function closeWinErr() { document.getElementById('winErr').classList.remove('open'); }
+</script>
+<script>
+// UWAGA: ta strona jest od janko
+(function () {
+  var b = document.getElementById('styleBtn');
+  function apply(glass) {
+    document.body.classList.toggle('glass', glass);
+    b.textContent = glass ? 'Klasyczny' : '✨ Liquid Glass';
+    b.setAttribute('aria-pressed', glass ? 'true' : 'false');
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('novarp-style'); } catch (e) {}
+  apply(saved === 'glass');
+  b.addEventListener('click', function () {
+    var glass = !document.body.classList.contains('glass');
+    apply(glass);
+    try { localStorage.setItem('novarp-style', glass ? 'glass' : 'classic'); } catch (e) {}
+  });
+})();
+</script>
+<script>
+// UWAGA: ta strona jest od janko
+(function () {
+  var names = ['🔨 Admin · alternatywka', '🧪 Tester · Zup4_0g', '🛡️ Moderator · Araban', '💻 Developer · exi2nmc', '👑 Właściciel · K00zyN', '🎨 Grafik · Sirso', '🎄 Community Manager · Kotlecik'];
+  var i = 0, el = document.getElementById('cornerBadge');
+  setInterval(function () {
+    el.style.opacity = 0;
+    setTimeout(function () { i = (i + 1) % names.length; el.textContent = names[i]; el.style.opacity = 1; }, 350);
+  }, 4000);
+})();
+</script>
+<script>
+// UWAGA: ta strona jest od janko
+(function () {
+  var rippleSel = '.btn, .style-btn, .win-ok, .menu-btn, .win-x';
+  var popSel = rippleSel + ', .card, summary, #menu a';
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest(popSel);
+    if (!t) return;
+    t.classList.remove('pop');
+    void t.offsetWidth;
+    t.classList.add('pop');
+    setTimeout(function () { t.classList.remove('pop'); }, 500);
+    if (t.matches(rippleSel)) {
+      var r = t.getBoundingClientRect();
+      var size = Math.max(r.width, r.height) * 2;
+      var d = document.createElement('span');
+      d.className = 'ripple';
+      d.style.width = d.style.height = size + 'px';
+      d.style.left = (e.clientX - r.left - size / 2) + 'px';
+      d.style.top = (e.clientY - r.top - size / 2) + 'px';
+      t.appendChild(d);
+      setTimeout(function () { d.remove(); }, 650);
+    }
+  });
+})();
+</script>
+<script>
+// UWAGA: ta strona jest od janko
+(function () {
+  // typewriter in the monitor
+  var lines = ['> Uruchamianie WolaRP...', '> Ładowanie świata... OK', '> Twórca strony: @janko', '> Dzięki całej ekipie za wsparcie ❤️', '> Status: gra w budowie 🚧'];
+  var term = document.getElementById('term');
+  var li = 0, ci = 0, out = '';
+  function type() {
+    if (!term) return;
+    if (li >= lines.length) { return; }
+    out += lines[li].charAt(ci);
+    term.textContent = out.split('\n').slice(0).join('\n');
+    ci++;
+    if (ci >= lines[li].length) { out += '\n'; li++; ci = 0; setTimeout(type, 500); }
+    else setTimeout(type, 38);
+  }
+  if (term) setTimeout(type, 400);
+
+  // scroll reveal
+  var targets = document.querySelectorAll('section, .cta, footer');
+  targets.forEach(function (el) { el.classList.add('reveal'); });
+  document.querySelectorAll('.grid').forEach(function (g) {
+    Array.prototype.forEach.call(g.children, function (c, i) { c.style.transitionDelay = (i * 90) + 'ms'; });
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12 });
+    targets.forEach(function (el) { io.observe(el); });
+  } else {
+    targets.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+<script>
+// UWAGA: ta strona jest od janko
+(function () {
+  // ===== USTAWIENIA DLA WŁAŚCICIELA =====
+  // Status serwera ustawiasz ręcznie tutaj (strona nie sprawdza Robloxa):
+  var SERVER_STATUS = 'ONLINE 🟢';
+  // Data startu strony, od niej liczy się licznik:
+  var START = new Date('2026-12-22T21:00:00');
+  // Ekipa pokazywana w terminalu (nick — ranga):
+  var STAFF = [
+    'janko — Właściciel'
+  ];
+  // ======================================
+
+  var term = document.getElementById('term');
+  var live = document.getElementById('live');
+  var srv = document.getElementById('srvStatus');
+  var up = document.getElementById('uptime');
+  var staff = document.getElementById('staff');
+  if (srv) srv.textContent = SERVER_STATUS;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var diff = Math.max(0, Math.floor((Date.now() - START.getTime()) / 1000));
+    var d = Math.floor(diff / 86400), h = Math.floor(diff % 86400 / 3600), m = Math.floor(diff % 3600 / 60), s = diff % 60;
+    if (up) up.textContent = d + ' d ' + pad(h) + ' h ' + pad(m) + ' min ' + pad(s) + ' s';
+  }
+
+  var i = 0;
+  function scramble(el, text) {
+    var glyphs = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉ0123456789ABCDEFZX#$%&@';
+    var frames = 0, total = text.length * 2;
+    clearInterval(el._t);
+    el._t = setInterval(function () {
+      var progress = Math.floor(frames / 2), out = '';
+      for (var k = 0; k < text.length; k++) {
+        out += k < progress ? text.charAt(k) : glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+      }
+      el.textContent = out;
+      frames++;
+      if (frames > total) { clearInterval(el._t); el.textContent = text; }
+    }, 16);
+  }
+  function rotate() {
+    if (!staff) return;
+    scramble(staff, STAFF[i % STAFF.length]);
+    i++;
+  }
+
+  // pokaż licznik dopiero po wpisaniu tekstu w terminalu
+  var wait = setInterval(function () {
+    if (term && term.textContent.indexOf('gra w budowie') !== -1) {
+      clearInterval(wait);
+      if (live) live.classList.add('show');
+      tick(); rotate();
+      setInterval(tick, 1000);
+      setInterval(rotate, 3200);
+    }
+  }, 300);
+})();
+</script>
+<script>
+// UWAGA: ta strona jest od janko
+(function () {
+  var btn = document.getElementById('soundBtn');
+  var on = false, ctx = null;
+  function tick() {
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      var t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(1200, t);
+      o.frequency.exponentialRampToValueAtTime(600, t + 0.08);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.12, t + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.1);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + 0.12);
+    } catch (err) {}
+  }
+  btn.addEventListener('click', function () {
+    on = !on;
+    btn.textContent = on ? '🔊' : '🔇';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) tick();
+  });
+  document.addEventListener('click', function (e) {
+    if (on && e.target.closest('.btn, .style-btn, .win-ok, .menu-btn, .card, summary, #menu a')) tick();
+  });
+})();
+</script>
+<!-- UWAGA: ta strona jest od janko -->
+<canvas id="snow" aria-hidden="true"></canvas>
+<script>
+// UWAGA: ta strona jest od janko
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.getElementById('snow');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d');
+  var w = 0, h = 0, dpr = 1;
+  var N = 70, BIN = 6, MAX_PILE = 16, INSET = 18, MAX_BALLS = 40;
+  var STACK_LIMIT = 4, COLLAPSE_DELAY = 1200;
+  var SEL = '.card, .bug-card, .bug-panel, .panel, .tbox, details, .btn, .style-btn, .term-window, .win, .win-ok, .menu-btn, .bug-btn, .step-num, .tbox, .screen';
+  var flakes = [], piles = new Map(), balls = [];
+  var grab = null, lastScroll = window.scrollY || 0, lastSpawn = 0;
+
+  function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
+  function resize() {
+    dpr = window.devicePixelRatio || 1;
+    w = window.innerWidth; h = window.innerHeight;
+    c.width = w * dpr; c.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function spawnFlake(fromTop) {
+    return { x: Math.random() * w, y: fromTop ? -Math.random() * h : Math.random() * h,
+             r: 1 + Math.random() * 2.2, s: 0.5 + Math.random() * 1.0,
+             d: Math.random() * 6.28, o: 0.6 + Math.random() * 0.4 };
+  }
+  function surfaces() {
+    var list = [];
+    document.querySelectorAll(SEL).forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.width < 24 || r.height < 12) return;
+      if (r.bottom < -50 || r.top > h + 50) return;
+      var bins = Math.max(1, Math.ceil((r.width - 2 * INSET) / BIN));
+      var pile = piles.get(el);
+      if (!pile || pile.length !== bins) { pile = new Array(bins).fill(0); piles.set(el, pile); }
+      list.push({ el: el, l: r.left + INSET, r: r.right - INSET, t: r.top, pile: pile });
+    });
+    return list;
+  }
+  function binOf(s, x) { return clamp(Math.floor((x - s.l) / BIN), 0, s.pile.length - 1); }
+  function surfY(s, x) { return s.t - s.pile[binOf(s, x)]; }
+  function drawPiles(list) {
+    ctx.fillStyle = document.body.classList.contains('light') ? 'rgba(196,212,234,0.98)' : 'rgba(255,255,255,0.96)';
+    list.forEach(function (s) {
+      var n = s.pile.length;
+      ctx.beginPath();
+      ctx.moveTo(s.l, s.t);
+      for (var i = 0; i < n; i++) {
+        var x0 = s.l + i * BIN, x1 = Math.min(s.r, x0 + BIN), y = s.t - s.pile[i];
+        ctx.lineTo(x0, y); ctx.lineTo(x1, y);
+      }
+      ctx.lineTo(s.r, s.t);
+      ctx.closePath();
+      ctx.fill();
+    });
+  }
+  function land(s, x) {
+    var b = binOf(s, x);
+    s.pile[b] = Math.min(MAX_PILE, s.pile[b] + 1.2);
+    if (b > 0) s.pile[b - 1] = Math.min(MAX_PILE, s.pile[b - 1] + 0.4);
+    if (b < s.pile.length - 1) s.pile[b + 1] = Math.min(MAX_PILE, s.pile[b + 1] + 0.4);
+  }
+  function pileAt(list, x, y) {
+    for (var j = 0; j < list.length; j++) {
+      var s = list[j];
+      if (x >= s.l && x <= s.r && y >= s.t - MAX_PILE - 6 && y <= s.t + 2) return s;
+    }
+    return null;
+  }
+  function spawnBall(x, y, r) {
+    if (balls.length >= MAX_BALLS) {
+      for (var k = 0; k < balls.length; k++) if (!balls[k].dying) { balls[k].dying = true; balls[k].collapseAt = 0; break; }
+    }
+    balls.push({ x: x, y: y, vx: (Math.random() - 0.5) * 0.6, vy: 0, r: r,
+                 held: false, dying: false, alpha: 1, collapseAt: 0, up: null });
+  }
+
+  function stepBalls(list, delta, now) {
+    var G = 0.45;
+    var live = balls.filter(function (b) { return !b.dying; });
+    for (var i = 0; i < balls.length; i++) {
+      var b = balls[i];
+      b.y -= delta;
+      if (b.dying) { b.y += 0.7; b.alpha -= 0.025; continue; }
+      if (b.held) continue;
+      var prevBottom = b.y + b.r;
+      b.vy += G;
+      b.x += b.vx;
+      b.y += b.vy;
+      b.vx *= 0.985;
+      if (b.x < b.r) { b.x = b.r; b.vx = Math.abs(b.vx) * 0.3; }
+      if (b.x > w - b.r) { b.x = w - b.r; b.vx = -Math.abs(b.vx) * 0.3; }
+      if (b.y - b.r > h + 20) { b.dying = true; b.collapseAt = 0; }
+      for (var j = 0; j < list.length; j++) {
+        var s = list[j];
+        if (b.x >= s.l && b.x <= s.r) {
+          var sy = surfY(s, b.x);
+          if (prevBottom <= sy + 1 && b.y + b.r >= sy) {
+            b.y = sy - b.r;
+            b.vy = -b.vy * 0.15;
+            if (Math.abs(b.vy) < 0.6) b.vy = 0;
+            b.vx *= 0.96;
+            if (Math.abs(b.vx) < 0.05) b.vx = 0;
+            if (Math.abs(b.vx) > 0.15 && b.r < 22) {
+              var bi = binOf(s, b.x);
+              if (s.pile[bi] > 0.3) { s.pile[bi] -= 0.15; b.r += 0.05; }
+            }
+          }
+        }
+      }
+    }
+    for (var it = 0; it < 3; it++) {
+      for (var p = 0; p < live.length; p++) {
+        for (var q = p + 1; q < live.length; q++) {
+          var a = live[p], bb = live[q];
+          var dx = bb.x - a.x, dy = bb.y - a.y;
+          var d = Math.sqrt(dx * dx + dy * dy) || 0.0001;
+          var min = a.r + bb.r;
+          if (d < min) {
+            var ov = min - d, nx = dx / d, ny = dy / d;
+            var wa = a.held ? 0 : (bb.held ? 0 : 0.5);
+            var wb = bb.held ? 0 : (a.held ? 1 : 0.5);
+            a.x -= nx * ov * wa; a.y -= ny * ov * wa;
+            bb.x += nx * ov * wb; bb.y += ny * ov * wb;
+            if (!a.held) a.vy *= 0.6;
+            if (!bb.held) bb.vy *= 0.6;
+          }
+        }
+      }
+    }
+  }
+
+  function checkStacks(now) {
+    var live = balls.filter(function (b) { return !b.dying; });
+    live.forEach(function (b) {
+      b.up = null;
+      for (var i = 0; i < live.length; i++) {
+        var a = live[i];
+        if (a === b) continue;
+        var dx = Math.abs(a.x - b.x), dy = b.y - a.y;
+        var want = a.r + b.r;
+        if (dy > want - 4 && dy < want + 4 && dx < 8) { b.up = a; break; }
+      }
+    });
+    live.forEach(function (b) {
+      var len = 1, cur = b, chain = [b];
+      while (cur.up && len < 12) { cur = cur.up; len++; chain.push(cur); }
+      if (len >= STACK_LIMIT) {
+        chain.forEach(function (c) {
+          if (!c.collapseAt) c.collapseAt = now + COLLAPSE_DELAY;
+        });
+      }
+    });
+    balls.forEach(function (b) {
+      if (!b.dying && b.collapseAt && now >= b.collapseAt) { b.dying = true; }
+    });
+  }
+
+  function drawBalls() {
+    balls.forEach(function (b) {
+      ctx.globalAlpha = Math.max(0, b.alpha);
+      ctx.beginPath();
+      ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+      ctx.fillStyle = '#f5f9ff';
+      ctx.fill();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(140,160,190,.5)';
+      ctx.stroke();
+    });
+    ctx.globalAlpha = 1;
+    balls = balls.filter(function (b) { return b.alpha > 0; });
+  }
+
+  var frameNo = 0, cachedList = [];
+  function frame() {
+    if (document.hidden) { requestAnimationFrame(frame); return; }
+    var now = performance.now();
+    var nowScroll = window.scrollY || 0;
+    var delta = nowScroll - lastScroll;
+    lastScroll = nowScroll;
+    ctx.clearRect(0, 0, w, h);
+    if (frameNo++ % 2 === 0) cachedList = surfaces();
+    var list = cachedList;
+    drawPiles(list);
+
+    checkStacks(now);
+    stepBalls(list, delta, now);
+
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      var prevY = f.y;
+      f.y += f.s;
+      f.d += 0.012;
+      f.x += Math.sin(f.d) * 0.35;
+      var hit = false;
+      for (var j = 0; j < list.length; j++) {
+        var s = list[j];
+        if (f.x >= s.l && f.x <= s.r) {
+          var sy = surfY(s, f.x);
+          if (prevY < sy && f.y >= sy && s.pile[binOf(s, f.x)] < MAX_PILE) {
+            land(s, f.x);
+            hit = true;
+            break;
+          }
+        }
+      }
+      if (hit || f.y > h + 5) { flakes[i] = spawnFlake(true); continue; }
+      if (f.x > w + 5) f.x = -5;
+      if (f.x < -5) f.x = w + 5;
+      ctx.beginPath();
+      ctx.fillStyle = (document.body.classList.contains('light') ? 'rgba(90,120,170,' : 'rgba(255,255,255,') + f.o + ')';
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    drawBalls();
+    requestAnimationFrame(frame);
+  }
+
+  // Hover over snow: it gathers into a ball that falls and rolls.
+  // Hover over a ball: a new ball is added on top of it (builds the snowman).
+  document.addEventListener('pointermove', function (e) {
+    var x = e.clientX, y = e.clientY;
+    if (grab) { grab.x = x; grab.y = y; grab.vx = 0; grab.vy = 0; return; }
+    var now = performance.now();
+    if (now - lastSpawn < 320) return;
+    var over = null;
+    for (var i = balls.length - 1; i >= 0; i--) {
+      var b = balls[i];
+      if (!b.dying && Math.hypot(x - b.x, y - b.y) < b.r + 8) { over = b; break; }
+    }
+    if (over) {
+      spawnBall(over.x, over.y - over.r - 6, 6);
+      lastSpawn = now;
+      return;
+    }
+    var list = surfaces();
+    var s = pileAt(list, x, y);
+    if (s) {
+      var bi = binOf(s, x);
+      if (s.pile[bi] >= 1.5) {
+        s.pile[bi] -= 1.5;
+        spawnBall(x, y - 4, 6);
+        lastSpawn = now;
+      }
+    }
+  }, { passive: true });
+
+  // Drag a ball with the mouse
+  document.addEventListener('pointerdown', function (e) {
+    if (e.button && e.button !== 0) return;
+    var x = e.clientX, y = e.clientY;
+    for (var i = balls.length - 1; i >= 0; i--) {
+      var b = balls[i];
+      if (!b.dying && Math.hypot(x - b.x, y - b.y) < b.r + 4) { grab = b; b.held = true; return; }
+    }
+  });
+  function release() {
+    if (grab) { grab.held = false; grab = null; }
+  }
+  document.addEventListener('pointerup', release);
+  document.addEventListener('pointercancel', release);
+
+  resize();
+  for (var k = 0; k < N; k++) flakes.push(spawnFlake(false));
+  frame();
+  window.addEventListener('resize', resize);
+})();
+</script>
+<script>
+// UWAGA: ta strona jest od janko
+(function () {
+  var b = document.getElementById('themeBtn');
+  if (!b) return;
+  function apply(light) {
+    document.body.classList.toggle('light', light);
+    b.textContent = light ? '🌙 Ciemny' : '☀️ Biały';
+    b.setAttribute('aria-pressed', light ? 'true' : 'false');
+  }
+  var saved = null;
+  try { saved = localStorage.getItem('novarp-theme'); } catch (e) {}
+  apply(saved === 'light');
+  b.addEventListener('click', function () {
+    var light = !document.body.classList.contains('light');
+    apply(light);
+    try { localStorage.setItem('novarp-theme', light ? 'light' : 'dark'); } catch (e) {}
+  });
+})();
+</script>
+<!-- UWAGA: ta strona jest od janko -->
+<script>
+
+</script>
+</body>
+</html>
