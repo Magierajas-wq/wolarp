@@ -1,1 +1,1 @@
-# wolarp
+Uwaga: jeżeli widzisz ten napis, a uruchomiłaś stronę z linku, to możliwe, że indeks nie doszedł i widzisz tylko README jak dalej to wyskakuje, to pamiętaj: użyj Discorda naszego, aby zobaczyć, co się dzieje ze stroną. Jak pokazuje czerwono, to tylko to będzie wyświetlać.  
